@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Acrosport">
+<meta name="theme-color" content="#1f4e9a">
+<title>Acrosport – Carnet vidéo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bleu:#1f4e9a;--fond:#f3f5f9;--texte:#17202e;--gris:#6b7380;--rouge:#d63b3b;--orange:#f0a23a;--vert:#2e9e5b;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fond);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--bleu);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1;min-width:200px}
+.groupe{background:rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;font-weight:700}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;background:#fff;border-bottom:1px solid #dde2ea;position:sticky;top:56px;z-index:4}
+nav button{flex:0 0 auto;border:0;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:700;background:#e9edf4;color:var(--texte);min-height:48px}
+nav button.on{color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.carte{background:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{margin:0 0 8px;font-size:24px}
+h3{margin:0 0 10px;font-size:19px}
+p{line-height:1.45;margin:6px 0}
+.petit{color:var(--gris);font-size:15px}
+.btn{border:0;border-radius:12px;padding:14px 20px;font-size:18px;font-weight:700;min-height:52px;background:var(--bleu);color:#fff;cursor:pointer}
+.btn.sec{background:#e9edf4;color:var(--texte)}
+.btn.rouge{background:var(--rouge)}
+.btn.vert{background:var(--vert)}
+.btn:disabled{opacity:.45}
+.ligne{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=password],select{font-size:18px;padding:12px 14px;border:2px solid #cfd6e2;border-radius:12px;min-height:52px;width:100%;background:#fff}
+label{font-weight:700;display:block;margin:10px 0 6px}
+.temps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.temps span{background:#eef2f8;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.grille{width:100%;border-collapse:separate;border-spacing:6px}
+.grille th{font-size:15px;text-align:left;color:var(--gris)}
+.grille td.nom{font-weight:800;width:130px}
+.niv{border:3px solid transparent;border-radius:12px;padding:10px;font-size:14px;line-height:1.3;min-height:72px;width:100%;text-align:left;cursor:pointer;background:#f2f2f2;color:var(--texte)}
+.n1{background:#fbe0e0}.n2{background:#fdecd2}.n3{background:#d9f1df}
+.niv.moi{border-color:var(--bleu);box-shadow:inset 0 0 0 2px var(--bleu)}
+.niv.juge{outline:4px dashed #111;outline-offset:-7px}
+.niv b{display:block;font-size:13px;margin-bottom:4px}
+.nc{font-size:14px;color:var(--gris)}
+.mode{display:inline-flex;background:#e9edf4;border-radius:999px;padding:4px}
+.mode button{border:0;background:none;padding:10px 18px;border-radius:999px;font-size:16px;font-weight:700;min-height:44px}
+.mode button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.verdict{font-size:20px;font-weight:800;padding:12px 16px;border-radius:12px;display:inline-block}
+.ok{background:#d9f1df;color:#16683a}.ko{background:#fbe0e0;color:#9c1f1f}.att{background:#eef2f8;color:var(--gris)}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.vid{background:#f6f8fb;border-radius:12px;padding:10px}
+.vid video{width:100%;border-radius:8px;background:#000;max-height:220px}
+.vid .ligne{justify-content:space-between;margin-top:6px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.chk input{width:26px;height:26px}
+.chrono{font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.barre{height:14px;background:#e3e7ee;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.barre div{height:100%;width:0;background:var(--vert);transition:width .1s linear}
+.secu{background:#fff1f1;border-left:6px solid var(--rouge);padding:12px 14px;border-radius:10px;font-weight:700}
+.niveauFS{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.niveauFS button{border:3px solid transparent;border-radius:14px;padding:16px;font-size:18px;font-weight:800;background:#fdecd2;min-height:96px}
+.niveauFS button.on{border-color:var(--bleu)}
+.crit{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f5;flex-wrap:wrap}
+.oui-non{display:flex;gap:6px}
+.oui-non button{border:0;border-radius:10px;padding:10px 14px;min-height:48px;min-width:72px;font-size:16px;font-weight:700;background:#e9edf4}
+.oui-non button.oui{background:var(--vert);color:#fff}.oui-non button.non{background:var(--rouge);color:#fff}
+table.recap{width:100%;border-collapse:collapse;font-size:15px}
+table.recap th,table.recap td{border-bottom:1px solid #e3e7ee;padding:8px;text-align:left}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#17202e;color:#fff;padding:14px 20px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .25s;z-index:20;max-width:90vw}
+.toast.vu{opacity:1}
+.cache{display:none!important}
+@media (max-width:700px){.grille td.nom{width:auto}.niv{font-size:12px;min-height:64px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤸 Acrosport · Carnet vidéo</h1>
+  <span class="groupe" id="badgeGroupe">Pas de groupe</span>
+</header>
+<nav id="onglets"></nav>
+<main id="vue"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================== Données pédagogiques ================== */
+const MODULES = [
+  {id:"fs", nom:"Figure statique", couleur:"#e67e22", texte:"#fff", type:"fs"},
+  {id:"blanc", nom:"Module blanc", couleur:"#cfd3d9", texte:"#17202e", pts:1, temps:["Formation","Figure statique","Formation"], nc:["montage","demontage"]},
+  {id:"vert", nom:"Module vert", couleur:"#2e9e5b", texte:"#fff", pts:2, temps:["Formation","Montage acrobatique","Figure statique","Formation"], nc:["demontage"]},
+  {id:"bleu", nom:"Module bleu", couleur:"#2f6fd6", texte:"#fff", pts:3, temps:["Formation","Montage acrobatique","Figure statique","Démontage acrobatique","Formation"], nc:[]},
+  {id:"noir", nom:"Module noir", couleur:"#1a1a1a", texte:"#fff", pts:4, temps:["Les 5 temps du module bleu","en moins de 20 secondes"], nc:[], chrono:true},
+];
+const CRITERES = [
+  {id:"montage", nom:"Montage", n:["Chute / non sécurisé · montée lourde · non accompagné","Sécurisé · montée douce · saisies respectées","Sécurisé · montée précise · saisies assurées"]},
+  {id:"figure", nom:"Figure", n:["Chute · figure non tenue · déformée","Figure tenue mais vacille · forme reconnue","Figure tenue 3 s · forme parfaitement respectée"]},
+  {id:"demontage", nom:"Démontage", n:["Chute / non sécurisé · réception lourde · non accompagné","Sécurisé · descente douce · saisies respectées","Sécurisé · réception contrôlée · saisies assurées"]},
+  {id:"formation", nom:"Formation", n:["Formation non respectée","Formation respectée","Formation respectée"]},
+  {id:"deplacements", nom:"Déplacements", n:["Piétinement · trajets cafouillés","Hésitations · trajets successifs","Nets et précis · trajets coordonnés"]},
+  {id:"fluidite", nom:"Fluidité", n:["Arrêts longs et fréquents","Arrêts courts et fréquents","Pas d'arrêt"]},
+];
+const FS_NIVEAUX = [{n:"A",pts:1,aide:"Avec 2 jokers aides"},{n:"B",pts:2,aide:"Avec 1 joker aide"},{n:"C",pts:3,aide:"Sans joker aide"}];
+const FS_CRIT = ["Montage et démontage en sécurité","Maintien stable pendant 3 secondes","Corps tendu"];
+
+/* ================== Stockage local (rien ne sort de la tablette) ================== */
+const CLE = "acro-carnet-v1";
+let etat = {groupe:"", classe:"", eval:{}, fs:{niveau:"", moi:[null,null,null], juge:[null,null,null]}, chronos:{}};
+function charger(){ try{ const s = localStorage.getItem(CLE); if(s) etat = Object.assign(etat, JSON.parse(s)); }catch(e){} }
+function sauver(){ try{ localStorage.setItem(CLE, JSON.stringify(etat)); }catch(e){} }
+
+let db = null;
+function ouvrirDB(){
+  return new Promise(res=>{
+    try{
+      const rq = indexedDB.open("acro-videos",1);
+      rq.onupgradeneeded = ()=>{ const d=rq.result; if(!d.objectStoreNames.contains("videos")) d.createObjectStore("videos",{keyPath:"id"}); if(!d.objectStoreNames.contains("tutos")) d.createObjectStore("tutos",{keyPath:"module"}); };
+      rq.onsuccess = ()=>{ db = rq.result; res(db); };
+      rq.onerror = ()=>res(null);
+    }catch(e){ res(null); }
+  });
+}
+function tx(store, mode, fn){
+  return new Promise((res,rej)=>{
+    if(!db) return res(null);
+    const t = db.transaction(store, mode); const s = t.objectStore(store); const r = fn(s);
+    t.oncomplete = ()=>res(r && r.result!==undefined ? r.result : null); t.onerror = ()=>rej(t.error);
+  });
+}
+const listerVideos = ()=>tx("videos","readonly",s=>s.getAll());
+const ajouterVideo = v=>tx("videos","readwrite",s=>s.put(v));
+const supprimerVideo = id=>tx("videos","readwrite",s=>s.delete(id));
+const viderVideos = ()=>tx("videos","readwrite",s=>s.clear());
+const lireTuto = m=>tx("tutos","readonly",s=>s.get(m));
+const ecrireTuto = (m,blob)=>tx("tutos","readwrite",s=>s.put({module:m,blob}));
+const viderTutos = ()=>tx("tutos","readwrite",s=>s.clear());
+
+/* ================== Utilitaires ================== */
+const $ = (s,el=document)=>el.querySelector(s);
+function h(tag, attrs={}, ...enf){
+  const e = document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(k==="class") e.className=v; else if(k==="style") e.style.cssText=v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else if(v!==false && v!=null) e.setAttribute(k,v===true?"":v);
+  }
+  for(const c of enf.flat()){ if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(c)); }
+  return e;
+}
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("vu"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("vu"),2600); }
+const urls = []; function url(b){ const u=URL.createObjectURL(b); urls.push(u); return u; }
+function libererUrls(){ while(urls.length) URL.revokeObjectURL(urls.pop()); }
+const codeSur = s=>(s||"groupe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9-]+/g,"-").slice(0,30);
+const ext = type=>/mp4/.test(type)?"mp4":/webm/.test(type)?"webm":"mov";
+
+/* ================== Calculs ================== */
+function evalModule(m){
+  const e = etat.eval[m.id] || {moi:{},juge:{}};
+  const crit = CRITERES.filter(c=>!m.nc.includes(c.id));
+  const juge = crit.map(c=>e.juge[c.id]);
+  const complet = juge.every(v=>v);
+  const secuKO = ["montage","demontage"].some(id=>!m.nc.includes(id) && e.juge[id]===1);
+  let chronoOK = true;
+  if(m.chrono){ const c = etat.chronos[m.id]; chronoOK = typeof c==="number" && c<20; }
+  let verdict = "à compléter";
+  if(complet) verdict = (!juge.includes(1) && chronoOK) ? "VALIDÉ" : "NON VALIDÉ";
+  const pts = verdict==="VALIDÉ" ? m.pts : 0;
+  const faible = complet ? crit.reduce((a,c)=> (e.juge[c.id] < e.juge[a.id] ? c : a), crit[0]) : null;
+  return {verdict, pts, secuKO, chronoOK, faible, e, crit};
+}
+function evalFS(){
+  const f = etat.fs; const complet = f.juge.every(v=>v!==null) && f.niveau;
+  let verdict = "à compléter";
+  if(complet) verdict = f.juge.every(v=>v===true) ? "VALIDÉE" : "NON VALIDÉE";
+  const niv = FS_NIVEAUX.find(n=>n.n===f.niveau);
+  return {verdict, pts: verdict==="VALIDÉE" && niv ? niv.pts : 0};
+}
+function bilan(){
+  const fs = evalFS();
+  const mods = MODULES.filter(m=>m.type!=="fs").map(m=>({id:m.id, nom:m.nom, ...evalModule(m), chrono: etat.chronos[m.id] ?? null}));
+  const meilleur = mods.filter(m=>m.verdict==="VALIDÉ").sort((a,b)=>b.pts-a.pts)[0];
+  return {
+    groupe: etat.groupe, classe: etat.classe, date: new Date().toISOString().slice(0,10),
+    figureStatique: {niveau: etat.fs.niveau, verdict: fs.verdict, points: fs.pts, moi: etat.fs.moi, juge: etat.fs.juge},
+    modules: mods.map(m=>({module:m.nom, verdict:m.verdict, points:m.pts, chrono:m.chrono, moi:m.e.moi, juge:m.e.juge})),
+    meilleurModule: meilleur ? meilleur.nom : "aucun",
+    total: fs.pts + (meilleur ? meilleur.pts : 0)
+  };
+}
+
+/* ================== Navigation ================== */
+let onglet = "accueil";
+const ONGLETS = [{id:"accueil",nom:"Groupe",couleur:"#1f4e9a"}, ...MODULES.map(m=>({id:m.id,nom:m.nom.replace("Module ",""),couleur:m.couleur,texte:m.texte})), {id:"envoi",nom:"📤 Envoyer",couleur:"#1f4e9a"}, {id:"prof",nom:"Prof",couleur:"#555"}];
+function nav(){
+  const n = $("#onglets"); n.innerHTML="";
+  for(const o of ONGLETS){
+    const b = h("button",{class:o.id===onglet?"on":"", onclick:()=>{onglet=o.id; rendu();}}, o.nom.charAt(0).toUpperCase()+o.nom.slice(1));
+    if(o.id===onglet){ b.style.background=o.couleur; b.style.color=o.texte||"#fff"; }
+    n.append(b);
+  }
+  $("#badgeGroupe").textContent = etat.groupe ? `Groupe ${etat.groupe}` : "Pas de groupe";
+}
+function rendu(){
+  libererUrls(); arreterChrono(); nav();
+  const v = $("#vue"); v.innerHTML=""; window.scrollTo(0,0);
+  if(onglet==="accueil") vueAccueil(v);
+  else if(onglet==="envoi") vueEnvoi(v);
+  else if(onglet==="prof") vueProf(v);
+  else if(onglet==="fs") vueFS(v);
+  else vueModule(v, MODULES.find(m=>m.id===onglet));
+}
+
+/* ================== Vues ================== */
+function vueAccueil(v){
+  const inpC = h("input",{type:"text",value:etat.classe,placeholder:"ex : 4B",autocomplete:"off",oninput:e=>{etat.classe=e.target.value.trim();sauver();}});
+  const inpG = h("input",{type:"text",value:etat.groupe,placeholder:"ex : 4B-G3",autocomplete:"off",oninput:e=>{etat.groupe=e.target.value.trim();sauver();nav();}});
+  v.append(
+    h("div",{class:"carte"},
+      h("h2",{},"Notre groupe"),
+      h("p",{class:"petit"},"On note seulement un code de groupe : pas de nom, pas de prénom."),
+      h("label",{},"Classe"), inpC,
+      h("label",{},"Code du groupe"), inpG,
+      h("p",{},"Ensuite : choisis un onglet en haut (figure statique, puis les modules)."),
+    ),
+    h("div",{class:"carte"},
+      h("h3",{},"Comment ça marche ?"),
+      h("p",{},"1. Regardez le tutoriel du module. 2. Filmez votre essai avec la tablette. 3. Regardez la vidéo et évaluez-vous (« Moi »). 4. Le juge évalue aussi (« Juge »). 5. À la fin, onglet « Envoyer » : la vidéo part au professeur par AirDrop."),
+      h("div",{class:"secu"},"⚠ Sécurité : au démontage, le voltigeur qui bascule en arrière est TOUJOURS maintenu au niveau des épaules."),
+    ),
+    h("div",{class:"carte"},
+      h("h3",{},"🔒 Vos données"),
+      h("p",{class:"petit"},"Tout reste sur cette tablette : rien n'est envoyé sur Internet. Les vidéos ne partent que vers le professeur, par AirDrop, quand vous appuyez sur « Envoyer ». Après l'envoi, on les efface de la tablette."),
+    )
+  );
+}
+
+async function blocTuto(m){
+  const zone = h("div",{class:"carte"}, h("h3",{},"▶ Tutoriel"));
+  const st = "width:100%;border-radius:12px;background:#000;max-height:420px";
+  const t = await lireTuto(m.id);
+  if(t && t.blob){ zone.append(h("video",{src:url(t.blob),controls:true,playsinline:true,style:st})); return zone; }
+  const attente = h("p",{class:"petit"},"Chargement du tutoriel…"); zone.append(attente);
+  try{
+    const r = await fetch(`videos/${m.id}.mp4`); if(!r.ok) throw 0;
+    const blob = await r.blob();
+    attente.replaceWith(h("video",{src:url(blob),controls:true,playsinline:true,style:st}));
+  }catch(e){ attente.textContent = "Tutoriel indisponible : ouvrez l'application une fois avec le Wi-Fi pour l'enregistrer sur la tablette."; }
+  return zone;
+}
+
+async function blocVideos(m){
+  const zone = h("div",{class:"carte"}, h("h3",{},"🎥 Nos essais filmés"));
+  const inp = h("input",{type:"file",accept:"video/*",capture:"environment",class:"cache"});
+  inp.addEventListener("change", async ()=>{
+    const f = inp.files && inp.files[0]; if(!f) return;
+    const n = (await listerVideos()||[]).filter(x=>x.module===m.id).length + 1;
+    await ajouterVideo({id:Date.now()+"-"+Math.random().toString(36).slice(2,7), module:m.id, essai:n, blob:f, type:f.type||"video/quicktime", date:Date.now(), envoyer:true});
+    toast("Vidéo enregistrée sur la tablette"); rendu();
+  });
+  zone.append(h("div",{class:"ligne"}, h("button",{class:"btn",onclick:()=>inp.click()},"🎥 Filmer / ajouter un essai"), inp));
+  const vids = (await listerVideos()||[]).filter(x=>x.module===m.id).sort((a,b)=>a.date-b.date);
+  const g = h("div",{class:"videos"});
+  for(const x of vids){
+    const cb = h("input",{type:"checkbox",onchange:async e=>{x.envoyer=e.target.checked; await ajouterVideo(x);}}); cb.checked = !!x.envoyer;
+    g.append(h("div",{class:"vid"},
+      h("video",{src:url(x.blob),controls:true,playsinline:true,preload:"metadata"}),
+      h("div",{class:"ligne"}, h("strong",{},`Essai ${x.essai}`),
+        h("label",{class:"chk"}, cb, "à envoyer"),
+        h("button",{class:"btn sec",style:"padding:8px 12px;min-height:44px;font-size:15px",onclick:async()=>{ if(confirm("Supprimer cet essai de la tablette ?")){ await supprimerVideo(x.id); rendu(); } }},"🗑"))
+    ));
+  }
+  if(!vids.length) g.append(h("p",{class:"petit"},"Aucun essai pour l'instant."));
+  zone.append(g); return zone;
+}
+
+function vueFS(v){
+  const f = etat.fs;
+  const niv = h("div",{class:"niveauFS"}, FS_NIVEAUX.map(n=>h("button",{class:f.niveau===n.n?"on":"",onclick:()=>{f.niveau=n.n;sauver();rendu();}}, `Niveau ${n.n}`, h("div",{class:"petit"},`${n.pts} point${n.pts>1?"s":""} · ${n.aide}`))));
+  const lignes = FS_CRIT.map((c,i)=>h("div",{class:"crit"}, h("strong",{},c),
+    h("div",{class:"ligne"},
+      ...["moi","juge"].map(qui=>h("div",{class:"oui-non"}, h("span",{style:"align-self:center;font-weight:700;width:46px"}, qui==="moi"?"Moi":"Juge"),
+        h("button",{class:f[qui][i]===true?"oui":"",onclick:()=>{f[qui][i]=true;sauver();rendu();}},"Oui"),
+        h("button",{class:f[qui][i]===false?"non":"",onclick:()=>{f[qui][i]=false;sauver();rendu();}},"Non"))))));
+  const r = evalFS();
+  v.append(
+    h("div",{class:"carte",style:"border-top:8px solid #e67e22"}, h("h2",{},"Figure statique"),
+      h("p",{},"Essayez le niveau A. Si vous réussissez, le B, puis le C. Tenue 3 secondes."), niv),
+    h("div",{class:"carte"}, h("h3",{},"Critères de validation"), ...lignes,
+      h("p",{style:"margin-top:14px"}, h("span",{class:"verdict "+(r.verdict==="VALIDÉE"?"ok":r.verdict==="NON VALIDÉE"?"ko":"att")}, `${r.verdict}${r.verdict==="VALIDÉE"?` · ${r.pts} pt${r.pts>1?"s":""}`:""}`)))
+  );
+  const fsMod = {id:"fs"};
+  blocTuto(fsMod).then(z=>v.insertBefore(z, v.children[1]));
+  blocVideos(fsMod).then(z=>v.append(z));
+}
+
+let modeSaisie = "moi";
+function vueModule(v, m){
+  const e = etat.eval[m.id] = etat.eval[m.id] || {moi:{},juge:{}};
+  const tete = h("div",{class:"carte",style:`border-top:8px solid ${m.couleur}`},
+    h("h2",{},`${m.nom} · ${m.pts} point${m.pts>1?"s":""}`),
+    h("div",{class:"temps"}, m.temps.map((t,i)=>h("span",{}, `${m.temps.length>2?i+1+". ":""}${t}`))),
+    m.id!=="blanc" ? h("div",{class:"secu"},"⚠ Démontage : maintenir le voltigeur au niveau des épaules. P peut tenir les pieds. Jamais de bascule sur la tête.") : null);
+  const sw = h("div",{class:"mode"}, ["moi","juge"].map(q=>h("button",{class:modeSaisie===q?"on":"",onclick:()=>{modeSaisie=q;rendu();}}, q==="moi"?"✋ Moi (le groupe)":"⚖️ Juge")));
+  const tb = h("table",{class:"grille"}, h("tr",{}, h("th",{},"Critère"), h("th",{},"Niveau 1"), h("th",{},"Niveau 2"), h("th",{},"Niveau 3")));
+  for(const c of CRITERES){
+    const tr = h("tr",{}, h("td",{class:"nom"}, c.nom));
+    if(m.nc.includes(c.id)){ tr.append(h("td",{colspan:3,class:"nc"},"Non concerné dans ce module")); tb.append(tr); continue; }
+    c.n.forEach((txt,i)=>{
+      const lv=i+1;
+      const cls = ["niv","n"+lv, e.moi[c.id]===lv?"moi":"", e.juge[c.id]===lv?"juge":""].join(" ");
+      tr.append(h("td",{}, h("button",{class:cls,onclick:()=>{ e[modeSaisie][c.id] = e[modeSaisie][c.id]===lv?undefined:lv; sauver(); rendu(); }},
+        h("b",{}, [e.moi[c.id]===lv?"✋ Moi":"", e.juge[c.id]===lv?"⚖️ Juge":""].filter(Boolean).join(" · ") || " "), txt)));
+    });
+    tb.append(tr);
+  }
+  const r = evalModule(m);
+  const res = h("div",{class:"carte"}, h("h3",{},"Résultat (selon le juge)"),
+    h("span",{class:"verdict "+(r.verdict==="VALIDÉ"?"ok":r.verdict==="NON VALIDÉ"?"ko":"att")}, `${r.verdict}${r.verdict==="VALIDÉ"?` · ${r.pts} pt${r.pts>1?"s":""}`:""}`),
+    r.secuKO ? h("p",{style:"color:#9c1f1f;font-weight:700"},"Sécurité : un niveau 1 au montage ou au démontage → module non validé.") : null,
+    m.chrono && !r.chronoOK ? h("p",{style:"color:#9c1f1f;font-weight:700"},"Chrono : il faut moins de 20 secondes.") : null,
+    r.faible ? h("p",{}, `🎯 Prochain objectif : `, h("strong",{}, r.faible.nom), r.e.juge[r.faible.id]<3 ? ` → « ${r.faible.n[r.e.juge[r.faible.id]]} »` : " → tout est au niveau 3 !") : null,
+    ecarts(m, e));
+  v.append(tete);
+  blocTuto(m).then(z=>v.insertBefore(z, tete.nextSibling));
+  if(m.chrono) v.append(blocChrono(m));
+  v.append(h("div",{class:"carte"}, h("div",{class:"ligne",style:"justify-content:space-between"}, h("h3",{style:"margin:0"},"Grille d'évaluation"), sw),
+    h("p",{class:"petit"},"Touchez une case pour placer « Moi » ou « Juge » (choisissez en haut à droite). Retouchez pour enlever."), tb), res);
+  blocVideos(m).then(z=>v.append(z));
+}
+function ecarts(m,e){
+  const diff = CRITERES.filter(c=>!m.nc.includes(c.id) && e.moi[c.id] && e.juge[c.id] && e.moi[c.id]!==e.juge[c.id]);
+  if(!diff.length) return null;
+  return h("p",{class:"petit"}, "Pas d'accord entre Moi et Juge sur : ", diff.map(c=>c.nom).join(", "), ". Regardez la vidéo ensemble.");
+}
+
+/* ---- chrono module noir ---- */
+let chronoT = null;
+function arreterChrono(){ if(chronoT){ cancelAnimationFrame(chronoT.raf); chronoT=null; } }
+function blocChrono(m){
+  const aff = h("div",{class:"chrono"}, fmt(etat.chronos[m.id] ?? 0));
+  const barre = h("div",{}); const b = h("div",{class:"barre"}, barre);
+  majBarre(barre, etat.chronos[m.id] ?? 0);
+  const go = h("button",{class:"btn vert",onclick:()=>{
+    if(chronoT){ const s=(performance.now()-chronoT.t0)/1000; arreterChrono(); etat.chronos[m.id]=Math.round(s*10)/10; sauver(); rendu(); return; }
+    chronoT = {t0:performance.now()}; go.textContent="⏹ Stop"; go.className="btn rouge";
+    const boucle=()=>{ if(!chronoT) return; const s=(performance.now()-chronoT.t0)/1000; aff.textContent=fmt(s); majBarre(barre,s); chronoT.raf=requestAnimationFrame(boucle); };
+    boucle();
+  }}, "▶ Départ");
+  const raz = h("button",{class:"btn sec",onclick:()=>{arreterChrono(); delete etat.chronos[m.id]; sauver(); rendu();}},"Remettre à zéro");
+  return h("div",{class:"carte"}, h("h3",{},"⏱ Chrono du module (objectif : moins de 20 s)"), aff, b, h("div",{class:"ligne"}, go, raz));
+}
+const fmt = s=>s.toFixed(1).replace(".",",")+" s";
+function majBarre(el,s){ el.style.width = Math.min(100, s/20*100)+"%"; el.style.background = s<17?"#2e9e5b":s<20?"#f0a23a":"#d63b3b"; }
+
+/* ---- envoi AirDrop ---- */
+async function vueEnvoi(v){
+  const b = bilan();
+  const vids = (await listerVideos()||[]).filter(x=>x.envoyer);
+  const peutPartager = !!(navigator.share && navigator.canShare);
+  const tableau = h("table",{class:"recap"}, h("tr",{}, h("th",{},"Épreuve"), h("th",{},"Résultat"), h("th",{},"Points")),
+    h("tr",{}, h("td",{},`Figure statique ${b.figureStatique.niveau?"(niveau "+b.figureStatique.niveau+")":""}`), h("td",{},b.figureStatique.verdict), h("td",{},String(b.figureStatique.points))),
+    b.modules.map(x=>h("tr",{}, h("td",{},x.module + (x.chrono!=null?` (${fmt(x.chrono)})`:"")), h("td",{},x.verdict), h("td",{},String(x.points)))));
+  v.append(
+    h("div",{class:"carte"}, h("h2",{},"📤 Envoyer au professeur"),
+      !etat.groupe ? h("p",{style:"color:#9c1f1f;font-weight:700"},"Indiquez d'abord votre code de groupe (onglet Groupe).") : null,
+      tableau,
+      h("p",{style:"font-size:20px;font-weight:800;margin-top:12px"}, `Total : ${b.total} point${b.total>1?"s":""} `, h("span",{class:"petit"},`(figure + meilleur module validé : ${b.meilleurModule})`)),
+      h("p",{}, `${vids.length} vidéo${vids.length>1?"s":""} cochée${vids.length>1?"s":""} « à envoyer ».`),
+      h("div",{class:"ligne"},
+        h("button",{class:"btn",disabled:!etat.groupe,onclick:()=>envoyer(vids,b)}, "📲 Envoyer par AirDrop"),
+        h("button",{class:"btn sec",disabled:!etat.groupe,onclick:()=>telechargerBilan(b)}, "Bilan seul (fichier)")),
+      h("p",{class:"petit"}, peutPartager ? "Dans la fenêtre qui s'ouvre, choisissez AirDrop puis l'appareil du professeur." : "Le partage direct n'est pas disponible sur cet appareil : le bilan sera téléchargé, et les vidéos s'envoient depuis l'app Photos.")),
+    h("div",{class:"carte"}, h("h3",{},"🔒 Après l'envoi"),
+      h("p",{},"Une fois que le professeur a bien reçu, effacez les vidéos de la tablette."),
+      h("button",{class:"btn rouge",onclick:async()=>{ if(confirm("Effacer TOUTES les vidéos du groupe de cette tablette ?")){ await viderVideos(); toast("Vidéos effacées"); rendu(); } }},"🗑 Effacer nos vidéos"),
+      h("button",{class:"btn sec",style:"margin-left:10px",onclick:()=>{ if(confirm("Effacer aussi les évaluations et le code du groupe ?")){ try{localStorage.removeItem(CLE);}catch(e){} location.reload(); } }},"Tout réinitialiser"))
+  );
+}
+function fichierBilan(b){
+  const nom = `acro_${codeSur(b.groupe)}_${b.date}_bilan.json`;
+  return new File([JSON.stringify(b,null,2)], nom, {type:"application/json"});
+}
+function telechargerBilan(b){
+  const f = fichierBilan(b); const a = h("a",{href:URL.createObjectURL(f),download:f.name}); document.body.append(a); a.click(); a.remove();
+}
+async function envoyer(vids,b){
+  const fichiers = [fichierBilan(b)];
+  for(const x of vids){
+    const mod = MODULES.find(m=>m.id===x.module);
+    const nom = `acro_${codeSur(b.groupe)}_${codeSur(mod?mod.nom:"fs")}_essai${x.essai}.${ext(x.type)}`;
+    fichiers.push(new File([x.blob], nom, {type:x.type||"video/quicktime"}));
+  }
+  try{
+    if(navigator.canShare && navigator.canShare({files:fichiers})){
+      await navigator.share({files:fichiers, title:`Acrosport ${b.groupe}`});
+      toast("Envoyé ! Pensez à effacer les vidéos après vérification.");
+    } else { telechargerBilan(b); toast("Partage indisponible : bilan téléchargé"); }
+  }catch(err){ if(err && err.name!=="AbortError") toast("Envoi interrompu : réessayez"); }
+}
+
+/* ---- espace prof ---- */
+let profOuvert = false; let recap = [];
+function vueProf(v){
+  if(!profOuvert){
+    const code = h("input",{type:"password",inputmode:"numeric",placeholder:"Code prof",autocomplete:"off"});
+    v.append(h("div",{class:"carte"}, h("h2",{},"Espace professeur"),
+      h("p",{class:"petit"},"Code par défaut : 2026 (à changer ci-dessous une fois entré)."), code,
+      h("div",{style:"margin-top:10px"}, h("button",{class:"btn",onclick:()=>{ let c="2026"; try{c=localStorage.getItem("acro-prof")||"2026";}catch(e){} if(code.value===c){profOuvert=true;rendu();} else toast("Code incorrect"); }},"Entrer"))));
+    return;
+  }
+  const zone = h("div",{class:"carte"}, h("h2",{},"Vidéos tutoriels"), h("p",{class:"petit"},"Les 5 tutoriels sont déjà intégrés à l'application. Ici, vous pouvez en remplacer un par votre propre vidéo (elle reste sur cette tablette)."));
+  for(const m of MODULES){
+    const inp = h("input",{type:"file",accept:"video/*",class:"cache",onchange:async e=>{ const f=e.target.files[0]; if(f){ await ecrireTuto(m.id,f); toast(`Tutoriel « ${m.nom} » chargé`); } }});
+    zone.append(h("div",{class:"crit"}, h("strong",{},m.nom), h("div",{}, h("button",{class:"btn sec",onclick:()=>inp.click()},"Choisir la vidéo"), inp)));
+  }
+  zone.append(h("button",{class:"btn sec",style:"margin-top:10px",onclick:async()=>{ if(confirm("Revenir aux tutoriels d'origine ?")){ await viderTutos(); toast("Tutoriels retirés"); } }},"Revenir aux tutoriels d'origine"));
+  const imp = h("input",{type:"file",accept:".json,application/json",multiple:true,class:"cache",onchange:async e=>{
+    for(const f of e.target.files){ try{ const d=JSON.parse(await f.text()); recap = recap.filter(r=>!(r.groupe===d.groupe&&r.date===d.date)); recap.push(d);}catch(err){ toast("Fichier illisible : "+f.name); } }
+    rendu();
+  }});
+  const tab = h("table",{class:"recap"}, h("tr",{}, h("th",{},"Classe"), h("th",{},"Groupe"), h("th",{},"Date"), h("th",{},"Figure"), ...MODULES.filter(m=>m.type!=="fs").map(m=>h("th",{},m.nom.replace("Module ",""))), h("th",{},"Total")));
+  for(const r of recap.sort((a,b)=>(a.classe+a.groupe).localeCompare(b.classe+b.groupe))){
+    tab.append(h("tr",{}, h("td",{},r.classe||""), h("td",{},r.groupe||""), h("td",{},r.date||""), h("td",{},`${r.figureStatique?.niveau||"-"} ${r.figureStatique?.points??0}`), ...(r.modules||[]).map(x=>h("td",{}, x.verdict==="VALIDÉ"?`✓ ${x.points}`:"–")), h("td",{style:"font-weight:800"},String(r.total??0))));
+  }
+  const nouveau = h("input",{type:"password",inputmode:"numeric",placeholder:"Nouveau code prof",autocomplete:"off"});
+  v.append(zone,
+    h("div",{class:"carte"}, h("h2",{},"Récapitulatif de la classe"),
+      h("p",{class:"petit"},"Importez les fichiers « bilan » reçus par AirDrop (app Fichiers). Rien n'est conservé dans l'app : exportez le tableau en CSV."),
+      h("div",{class:"ligne"}, h("button",{class:"btn",onclick:()=>imp.click()},"Importer des bilans"), imp,
+        h("button",{class:"btn sec",disabled:!recap.length,onclick:exporterCSV},"Exporter en CSV"),
+        h("button",{class:"btn sec",disabled:!recap.length,onclick:()=>{recap=[];rendu();}},"Vider")),
+      recap.length?tab:h("p",{class:"petit"},"Aucun bilan importé.")),
+    h("div",{class:"carte"}, h("h3",{},"Sécurité de l'espace prof"), nouveau,
+      h("div",{style:"margin-top:10px"}, h("button",{class:"btn sec",onclick:()=>{ if(nouveau.value.length<4) return toast("4 chiffres minimum"); try{localStorage.setItem("acro-prof",nouveau.value);}catch(e){} toast("Code modifié"); nouveau.value=""; }},"Changer le code")),
+      h("div",{style:"margin-top:10px"}, h("button",{class:"btn sec",onclick:()=>{profOuvert=false;rendu();}},"Fermer l'espace prof"))));
+}
+function exporterCSV(){
+  const mods = MODULES.filter(m=>m.type!=="fs");
+  const lignes = [["Classe","Groupe","Date","Niveau figure","Points figure",...mods.map(m=>m.nom),"Chrono noir (s)","Total"]];
+  for(const r of recap){
+    lignes.push([r.classe,r.groupe,r.date,r.figureStatique?.niveau,r.figureStatique?.points, ...mods.map(m=>{const x=(r.modules||[]).find(y=>y.module===m.nom); return x?(x.verdict==="VALIDÉ"?x.points:0):"";}), ((r.modules||[]).find(y=>y.module==="Module noir")||{}).chrono??"", r.total]);
+  }
+  const csv = "\ufeff"+lignes.map(l=>l.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(";")).join("\n");
+  const f = new File([csv],`acrosport_recap_${new Date().toISOString().slice(0,10)}.csv`,{type:"text/csv"});
+  if(navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(()=>{});
+  else { const a=h("a",{href:URL.createObjectURL(f),download:f.name}); document.body.append(a); a.click(); a.remove(); }
+}
+
+/* ================== Démarrage ================== */
+window.addEventListener("beforeunload", e=>{ if(chronoT){ e.preventDefault(); e.returnValue=""; } });
+(async function(){
+  charger(); await ouvrirDB();
+  if(!db) toast("Stockage vidéo indisponible sur ce navigateur");
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  try{ if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
+  rendu();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+ACROSPORT – CARNET VIDÉO (application web hors connexion)
+
+Contenu : index.html (l'application), dossier videos/ (les 5 tutoriels, 8 Mo), sw.js (fonctionnement hors connexion), manifest.webmanifest + icon.png (icône sur l'écran d'accueil).
+
+1. Mettre en ligne UNE fois (hébergement https gratuit, ex. GitHub Pages) :
+   - créer un dépôt, y déposer les fichiers ET le dossier videos, activer « Pages ».
+   - Seul le code est en ligne : aucune donnée d'élève n'y est jamais envoyée.
+2. Sur chaque iPad, avec le Wi-Fi : ouvrir l'adresse dans Safari, puis Partager > « Sur l'écran d'accueil ».
+3. Ouvrir une fois l'app depuis l'icône, avec le Wi-Fi : elle est mise en cache. Ensuite, elle marche en mode avion (à tester une fois).
+4. Les tutoriels sont intégrés. Onglet « Prof » (code 2026, à changer) : remplacer un tutoriel si besoin, importer les bilans.
+5. En fin de séance, les élèves vont dans « Envoyer » > AirDrop vers l'iPad/Mac du professeur : vidéos + fichier bilan.
+6. Le professeur importe les fichiers bilan dans l'onglet « Prof » pour obtenir le tableau de la classe (export CSV).
+
+RGPD : pas de nom (code de groupe), tout reste sur la tablette (pas de serveur, pas de compte), vidéos transmises uniquement par AirDrop au professeur puis effacées de la tablette (bouton « Effacer nos vidéos »). Pensez à informer les familles du filmage à usage pédagogique interne et à supprimer les vidéos reçues en fin de séquence.
